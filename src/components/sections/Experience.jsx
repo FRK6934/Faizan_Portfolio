@@ -1,6 +1,7 @@
 import { BriefcaseBusiness } from 'lucide-react'
 import Section from '../layout/Section.jsx'
 import TagList from '../ui/TagList.jsx'
+import Pill from '../ui/Pill.jsx'
 import experience from '../../data/experience.js'
 
 export default function Experience() {
@@ -15,8 +16,11 @@ export default function Experience() {
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
                 <div>
-                  <h3 className="text-base font-semibold text-heading md:text-lg">
-                    {job.role} · {job.org}
+                  <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base font-semibold text-heading md:text-lg">
+                    <span>
+                      {job.role} · {job.org}
+                    </span>
+                    {job.status && <Pill>{job.status}</Pill>}
                   </h3>
                   <p className="mt-0.5 text-sm text-muted">{job.team}</p>
                 </div>
@@ -28,6 +32,19 @@ export default function Experience() {
                   <li key={point.slice(0, 24)}>{point}</li>
                 ))}
               </ul>
+              {job.extension && (
+                <div className="mt-6 border-t border-line pt-5">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <Pill solid>{job.extension.label}</Pill>
+                    <p className="font-semibold text-heading">{job.extension.title}</p>
+                  </div>
+                  <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-muted">
+                    {job.extension.points.map((point) => (
+                      <li key={point.slice(0, 24)}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <TagList items={job.stack} label="Technologies used" className="mt-6" />
             </div>
           </li>
